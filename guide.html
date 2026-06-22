@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSIS — Criminal Study Intelligent System</title>
+  <link rel="icon" href="cesi.png" type="image/png" />
+  <style>
+    :root {
+      --bg:       #f0f4f9;
+      --surface:  #ffffff;
+      --card:     #ffffff;
+      --border:   #dde3ed;
+      --blue:     #1e40af;
+      --blue2:    #2563eb;
+      --blue3:    #dbeafe;
+      --gold:     #d97706;
+      --red:      #dc2626;
+      --green:    #16a34a;
+      --text:     #0f172a;
+      --muted:    #64748b;
+      --radius:   14px;
+      --shadow:   0 2px 16px rgba(30,64,175,0.08);
+      --shadow-lg:0 8px 32px rgba(30,64,175,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── TOP BAR ───────────────────────────────────── */
+    .topbar {
+      background: #0f172a;
+      color: #64748b;
+      font-size: 0.74rem;
+      padding: 0.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      letter-spacing: 0.03em;
+    }
+    .topbar-right { color: #38bdf8; font-weight: 600; }
+
+    /* ─── HERO ──────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 420px;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+    }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { padding: 2.5rem 1.5rem; }
+    }
+    .hero-left {
+      background: linear-gradient(170deg, #0c1e4a 0%, #1e3a8a 60%, #1e40af 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-left::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.04); border-radius: 50%;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute; bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      background: rgba(255,255,255,0.03); border-radius: 50%;
+    }
+    .hero-logo {
+      width: 116px; height: 116px;
+      object-fit: contain; border-radius: 50%;
+      background: #fff; padding: 11px;
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.12), 0 12px 40px rgba(0,0,0,0.35);
+      margin-bottom: 1.4rem; position: relative; z-index: 1;
+    }
+    .hero-logo-title {
+      font-size: 3rem; font-weight: 900; color: #fff;
+      letter-spacing: -0.05em; line-height: 1;
+      margin-bottom: 0.4rem; position: relative; z-index: 1;
+    }
+    .hero-logo-sub {
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #93c5fd; line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+    .hero-left-badges {
+      margin-top: 1.5rem;
+      display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .hlbadge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #bfdbfe; padding: 0.28rem 0.75rem;
+      border-radius: 999px; font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* logo pulse glow */
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(255,255,255,0.12), 0 12px 40px rgba(0,0,0,0.35); }
+      50%       { box-shadow: 0 0 0 10px rgba(147,197,253,0.2), 0 12px 40px rgba(0,0,0,0.35); }
+    }
+    .hero-logo { animation: logoPulse 3s ease-in-out infinite; }
+
+    /* stat number count-up */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hstat { animation: fadeUp 0.6s ease both; }
+    .hstat:nth-child(1) { animation-delay: 0.1s; }
+    .hstat:nth-child(2) { animation-delay: 0.2s; }
+    .hstat:nth-child(3) { animation-delay: 0.3s; }
+    .hstat:nth-child(4) { animation-delay: 0.4s; }
+
+    .hero-right {
+      padding: 3.5rem 3.5rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue2); margin-bottom: 0.75rem;
+    }
+    .hero-right h1 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--text); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-right h1 em { color: var(--blue2); font-style: normal; }
+    .hero-desc {
+      font-size: 0.975rem; color: var(--muted);
+      max-width: 500px; margin-bottom: 2rem; line-height: 1.7;
+    }
+    /* ─── LAYOUT ─────────────────────────────────────── */
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4.5rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue2); margin-bottom: 0.5rem;
+    }
+    h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.6rem; color: var(--text); }
+    h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+    p  { color: var(--muted); margin-bottom: 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+
+    /* ─── CARDS ──────────────────────────────────────── */
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+    .card h3 { font-size: 1rem; }
+
+    /* ─── ROLE CARDS ─────────────────────────────────── */
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (max-width: 640px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card { border-radius: var(--radius); padding: 2rem 1.75rem; border: 2px solid; box-shadow: var(--shadow); }
+    .role-admin   { background: #eef2ff; border-color: #6366f1; }
+    .role-therapist { background: #f0fdf4; border-color: #22c55e; }
+    .role-badge {
+      display: inline-block; padding: 0.25rem 0.8rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .badge-admin     { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+    .badge-therapist { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .role-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+    .role-card li { font-size: 0.88rem; color: #374151; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .role-card li::before { content: '✓'; color: var(--blue2); font-weight: 700; flex-shrink: 0; }
+
+    /* ─── CREDENTIALS ────────────────────────────────── */
+    .cred-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .cred-head {
+      background: var(--blue);
+      color: white;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.2fr 1fr;
+    }
+    .cred-row {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.2fr 1fr;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .cred-row:last-child { border-bottom: none; }
+    .cred-row:hover { background: #eff6ff; }
+    .mono { font-family: 'Courier New', monospace; color: var(--blue2); font-weight: 600; }
+    .pill {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em;
+      padding: 0.22rem 0.65rem; border-radius: 999px; text-transform: uppercase;
+    }
+    .pill-admin     { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .pill-therapist { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+
+    /* ─── PAGE MAP ───────────────────────────────────── */
+    .page-map { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 2rem; }
+    .page-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: border-color .2s;
+    }
+    .page-row:hover { border-color: var(--blue2); }
+    .page-url { font-family: monospace; font-size: 0.82rem; color: var(--blue2); font-weight: 600; width: 130px; flex-shrink: 0; }
+    .page-desc { font-size: 0.875rem; color: #374151; flex: 1; }
+    .page-who { display: flex; gap: 0.35rem; margin-left: auto; flex-shrink: 0; }
+    @media (max-width: 600px) { .page-row { flex-wrap: wrap; } .page-url { width: auto; } .page-who { margin-left: 0; } }
+
+    /* ─── STEPS ──────────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+    .step  { display: flex; gap: 1.25rem; position: relative; padding-bottom: 2rem; }
+    .step:last-child { padding-bottom: 0; }
+    .step-left { display: flex; flex-direction: column; align-items: center; }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--blue2); color: #fff;
+      font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+    .step-line { width: 2px; flex: 1; background: #dbeafe; margin-top: 0.5rem; min-height: 20px; }
+    .step:last-child .step-line { display: none; }
+    .step-content { padding-top: 0.5rem; }
+    .step-content h4 { color: var(--text); }
+    .step-content p  { font-size: 0.875rem; margin: 0; }
+
+    /* ─── FEATURE TABLE ──────────────────────────────── */
+    .feat-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.875rem; box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+    .feat-table th { text-align: left; padding: 0.75rem 1rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: white; background: var(--blue); }
+    .feat-table td { padding: 0.65rem 1rem; border-bottom: 1px solid #f1f5f9; color: #374151; background: white; }
+    .feat-table tr:last-child td { border-bottom: none; }
+    .feat-table tr:hover td { background: #eff6ff; }
+    .feat-cat { display: inline-block; padding: 0.18rem 0.6rem; border-radius: 5px; font-size: 0.72rem; font-weight: 600; }
+    .cat-demo { background: #e0e7ff; color: #3730a3; }
+    .cat-env  { background: #fef3c7; color: #92400e; }
+    .cat-edu  { background: #e0f2fe; color: #0369a1; }
+    .cat-fam  { background: #fce7f3; color: #9d174d; }
+    .cat-psy  { background: #d1fae5; color: #065f46; }
+    .cat-eco  { background: #fee2e2; color: #991b1b; }
+    .cat-add  { background: #ede9fe; color: #5b21b6; }
+
+    /* ─── RISK BANDS ─────────────────────────────────── */
+    .risk-bands { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1.5rem; }
+    @media (max-width: 540px) { .risk-bands { grid-template-columns: 1fr; } }
+    .risk-band { border-radius: var(--radius); padding: 1.4rem; border: 1px solid; box-shadow: var(--shadow); }
+    .risk-low  { background: #f0fdf4; border-color: #86efac; }
+    .risk-mid  { background: #fffbeb; border-color: #fcd34d; }
+    .risk-high { background: #fff1f2; border-color: #fca5a5; }
+    .risk-pct  { font-size: 1.4rem; font-weight: 800; display: block; margin-bottom: 0.3rem; }
+    .risk-low  .risk-pct { color: #15803d; }
+    .risk-mid  .risk-pct { color: #b45309; }
+    .risk-high .risk-pct { color: #dc2626; }
+    .risk-band strong { display: block; margin-bottom: 0.3rem; }
+    .risk-band p { font-size: 0.82rem; color: #374151; margin: 0; }
+
+
+    /* ─── CODE ───────────────────────────────────────── */
+    pre {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      margin-top: 1.25rem;
+      color: #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+    code { font-family: 'Courier New', monospace; }
+    .kw  { color: #93c5fd; }
+    .str { color: #86efac; }
+    .cmt { color: #64748b; }
+    .val { color: #fcd34d; }
+
+    /* ─── ALERT ──────────────────────────────────────── */
+    .alert {
+      border-radius: 10px; padding: 1rem 1.25rem;
+      font-size: 0.875rem; display: flex; gap: 0.75rem; align-items: flex-start;
+      margin-top: 1.25rem;
+    }
+    .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+    .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ─── TEAM ───────────────────────────────────────── */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .team-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .team-avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      object-fit: cover; object-position: top;
+      border: 3px solid var(--blue3);
+      box-shadow: 0 4px 16px rgba(30,64,175,0.15);
+      margin-bottom: 1rem;
+    }
+    .team-avatar-placeholder {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #60a5fa);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 1rem;
+      box-shadow: 0 4px 16px rgba(30,64,175,0.2);
+    }
+    .team-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .team-card .role-tag {
+      display: inline-block; margin: 0.4rem 0;
+      background: var(--blue3); color: var(--blue);
+      font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+    .team-card p { font-size: 0.78rem; color: var(--muted); margin: 0; }
+
+
+    /* ─── DIVIDER ────────────────────────────────────── */
+    .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+    /* ─── CHECK LIST ─────────────────────────────────── */
+    ul.check { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.75rem; }
+    ul.check li { font-size: 0.875rem; color: #374151; display: flex; gap: 0.6rem; align-items: flex-start; }
+    ul.check li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ─── STATS BANNER ───────────────────────────────── */
+    .stats-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 900; display: block; line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: #bfdbfe; margin-top: 0.3rem; letter-spacing: 0.04em; }
+
+    /* ─── THEMIS SECTION ─────────────────────────────── */
+    .themis-hero {
+      display: flex; gap: 2.5rem; align-items: center; margin-top: 2rem;
+    }
+    .themis-img { width: 180px; flex-shrink: 0; drop-shadow(0 8px 24px rgba(0,0,0,0.15)); }
+    @media (max-width: 600px) { .themis-hero { flex-direction: column; } .themis-img { width: 130px; } }
+
+    /* ─── WELCOME ────────────────────────────────────── */
+    #welcome {
+      position: relative;
+      background: #050d1a;
+      overflow: hidden;
+      padding: 0;
+    }
+    .welcome-scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 0;
+      z-index: 2;
+    }
+    /* Animated radial halo behind Themis */
+    .welcome-halo {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 680px; height: 680px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(37,99,235,0.22) 0%, rgba(30,64,175,0.10) 45%, transparent 72%);
+      animation: haloPulse 5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+      50%       { opacity: 1;   transform: translateX(-50%) scale(1.12); }
+    }
+    /* Stars background */
+    .welcome-stars {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 55%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.3)  0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.2)  0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 70%, rgba(255,255,255,0.28) 0%, transparent 100%),
+        radial-gradient(1px 1px at 18% 80%, rgba(255,255,255,0.2)  0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 62% 78%, rgba(200,220,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 43% 92%, rgba(200,220,255,0.3) 0%, transparent 100%),
+        radial-gradient(2px 2px at 5% 48%, rgba(147,197,253,0.35) 0%, transparent 100%),
+        radial-gradient(2px 2px at 92% 25%, rgba(147,197,253,0.3) 0%, transparent 100%);
+      animation: starsDrift 80s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes starsDrift {
+      from { background-position: 0 0; }
+      to   { background-position: -200px 120px; }
+    }
+    /* Light rays */
+    .welcome-rays {
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: conic-gradient(
+        from 260deg at 50% 100%,
+        transparent 0deg,
+        rgba(37,99,235,0.04) 3deg,
+        transparent 6deg,
+        transparent 14deg,
+        rgba(56,189,248,0.05) 17deg,
+        transparent 20deg,
+        transparent 28deg,
+        rgba(37,99,235,0.04) 31deg,
+        transparent 34deg,
+        transparent 44deg,
+        rgba(147,197,253,0.06) 47deg,
+        transparent 50deg,
+        transparent 58deg,
+        rgba(37,99,235,0.03) 61deg,
+        transparent 64deg,
+        transparent 80deg
+      );
+      animation: raysRotate 30s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes raysRotate {
+      from { opacity: 0.6; }
+      50%  { opacity: 1; }
+      to   { opacity: 0.6; }
+    }
+    /* Title */
+    .welcome-title {
+      position: relative; z-index: 3;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 0 30px rgba(56,189,248,0.6),
+        0 0 80px rgba(37,99,235,0.4),
+        0 2px 4px rgba(0,0,0,0.8);
+      animation: titleGlow 4s ease-in-out infinite;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    @keyframes titleGlow {
+      0%, 100% {
+        text-shadow: 0 0 30px rgba(56,189,248,0.6), 0 0 80px rgba(37,99,235,0.4), 0 2px 4px rgba(0,0,0,0.8);
+        opacity: 1;
+      }
+      50% {
+        text-shadow: 0 0 50px rgba(56,189,248,0.9), 0 0 120px rgba(37,99,235,0.65), 0 0 200px rgba(147,197,253,0.3), 0 2px 4px rgba(0,0,0,0.8);
+        opacity: 0.95;
+      }
+    }
+    /* Thin neon underline accent */
+    .welcome-title::after {
+      content: '';
+      display: block;
+      margin: 0.5rem auto 0;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, #38bdf8, transparent);
+      animation: lineShimmer 3s ease-in-out infinite;
+    }
+    @keyframes lineShimmer {
+      0%, 100% { opacity: 0.5; width: 40%; }
+      50%       { opacity: 1;   width: 70%; }
+    }
+    /* Themis image */
+    .welcome-themis {
+      position: relative; z-index: 3;
+      width: clamp(200px, 28vw, 380px);
+      filter:
+        drop-shadow(0 0 30px rgba(37,99,235,0.5))
+        drop-shadow(0 0 80px rgba(56,189,248,0.25))
+        brightness(1.05);
+      animation: themisFloat 6s ease-in-out infinite;
+    }
+    @keyframes themisFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-18px) scale(1.015); }
+    }
+
+    /* ─── BACK TO TOP ────────────────────────────────── */
+    .back-to-top {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      width: 42px; height: 42px; border-radius: 50%; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      transition: background .2s; z-index: 999;
+    }
+    .back-to-top:hover { background: #1e40af; }
+
+
+    /* Crime tags */
+    .crime-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .crime-tag {
+      background: #f1f5f9; border: 1px solid var(--border);
+      color: #475569; padding: 0.25rem 0.7rem;
+      border-radius: 6px; font-size: 0.78rem;
+    }
+
+    /* ─── SCROLL PROGRESS BAR ────────────────────────── */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb 0%, #06b6d4 50%, #8b5cf6 100%);
+      transition: width 0.08s linear;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ─── NEURAL NET CANVAS ──────────────────────────── */
+    #neuralCanvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ─── CARD GLOW ON HOVER ─────────────────────────── */
+    .card {
+      position: relative; overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.06), transparent);
+      opacity: 0; transition: opacity .3s;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .card:hover::after { opacity: 1; }
+
+
+    /* ─── SECTION FADE-IN ON SCROLL ─────────────────── */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- ══════════════════════════════════ TOP BAR -->
+<div class="topbar" id="top">
+  <span>🛡️ &nbsp;CSIS &mdash; Criminal Study Intelligent System</span>
+  <span class="topbar-right">Tunisia &nbsp;🇹🇳</span>
+</div>
+
+<!-- ══════════════════════════════════ HERO -->
+<div class="hero">
+
+  <!-- Left panel: Logo + identity -->
+  <div class="hero-left">
+    <canvas id="neuralCanvas"></canvas>
+    <img src="cesi.png" alt="CSIS Logo" class="hero-logo" />
+    <div class="hero-logo-title">CSIS</div>
+    <div class="hero-logo-sub">Criminal Study<br/>Intelligent System</div>
+    <div class="hero-left-badges">
+      <span class="hlbadge">🤖 AI-Powered</span>
+      <span class="hlbadge">🇹🇳 Tunisia</span>
+    </div>
+  </div>
+
+  <!-- Right panel: Description + stats + tags -->
+  <div class="hero-right">
+    <div class="hero-eyebrow">AI-Powered Platform for Tunisia</div>
+    <h1>Criminal Risk Assessment<br/>&amp; <em>Legal Intelligence</em></h1>
+    <p class="hero-desc">
+      A full-stack platform that predicts criminal behavior risk from socio-behavioral profiles
+      and provides instant access to Tunisian law — built for criminology professionals and clinical therapists.
+    </p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════ OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2>What is CSIS?</h2>
+    <p>
+      CSIS is a full-stack web platform combining two AI engines to support law enforcement professionals
+      and clinical therapists in Tunisia. It turns raw socio-behavioral data into
+      <strong>actionable criminal risk intelligence</strong> and enables natural-language querying of <strong>Tunisian law</strong>.
+    </p>
+
+    <div class="stats-banner">
+      <div class="stat-item">
+        <span class="stat-num">10,000</span>
+        <span class="stat-label">Training Records</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">85%</span>
+        <span class="stat-label">Risk Model Accuracy</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1,485+</span>
+        <span class="stat-label">Legal Articles Indexed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">21</span>
+        <span class="stat-label">Crime Categories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">18</span>
+        <span class="stat-label">Prediction Features</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="card-icon">🔬</span>
+        <h3>Risk Prediction Engine</h3>
+        <p>XGBoost model trained on 10,000 records. Predicts criminal behavior probability (0–100%) and the likely crime type from 18 socio-behavioral features.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚖️</span>
+        <h3>Themis — Legal Chatbot</h3>
+        <p>RAG pipeline over 1,485+ Tunisian law articles. Answers legal questions in French or Arabic with precise article citations. Powered by Groq LLaMA 3.3 70B.</p>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:1rem;">
+      <div class="card"><span class="card-icon">👥</span><h3>2 Distinct Roles</h3><p>Admin (field operator) and Therapist (clinician), each with their own interface and capabilities.</p></div>
+      <div class="card"><span class="card-icon">🌐</span><h3>3 Languages</h3><p>Full interface in English, Français, and عربي — switch at any time from the top navigation bar.</p></div>
+      <div class="card"><span class="card-icon">📊</span><h3>Full History</h3><p>Every prediction is saved, annotatable and reviewable at any time by the therapist.</p></div>
+      <div class="card"><span class="card-icon">💬</span><h3>Internal Messaging</h3><p>Direct messaging between Admin and Therapist, built into the platform with unread notifications.</p></div>
+      <div class="card"><span class="card-icon">🎙️</span><h3>Voice Transcription</h3><p>Therapists can dictate audio notes that are automatically transcribed into text.</p></div>
+      <div class="card"><span class="card-icon">📄</span><h3>Auto-Generated Reports</h3><p>One-click generation of clinical reports and child protection assessments using AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-label">Developers</div>
+    <h2>The Team</h2>
+    <p>
+      CSIS was developed as part of the <em>Artificial Intelligence &amp; Business Intelligence</em>
+      academic module.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="abir.jpg" alt="Abir Chmaingui" class="team-avatar" />
+        <h4>Abir Chmaingui</h4>
+        <span class="role-tag">Developer</span>
+        <p>abirchmengui13@gmail.com</p>
+      </div>
+      <div class="team-card">
+        <img src="ilef.png" alt="Ilef Ben Hassen" class="team-avatar" />
+        <h4>Ilef Ben Hassen</h4>
+        <span class="role-tag">Developer</span>
+        <p>benhassenilef20@gmail.com</p>
+      </div>
+      <div class="team-card">
+        <img src="melek.jpg" alt="Melek Bouabid" class="team-avatar" />
+        <h4>Melek Bouabid</h4>
+        <span class="role-tag">Developer</span>
+        <p>melekbouabid62@gmail.com</p>
+      </div>
+      <div class="team-card">
+        <img src="raed.png" alt="Mohamed Raed Bouhali" class="team-avatar" />
+        <h4>Mohamed Raed Bouhali</h4>
+        <span class="role-tag">Developer</span>
+        <p>raedbouhali@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ WELCOME -->
+<section id="welcome">
+  <div class="welcome-stars"></div>
+  <div class="welcome-rays"></div>
+  <div class="welcome-halo"></div>
+  <div class="welcome-scene">
+    <h2 class="welcome-title">Welcome to CSIS</h2>
+    <img src="themis.png" alt="Themis — Lady Justice" class="welcome-themis" />
+  </div>
+</section>
+
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+/* ── 1. Scroll progress bar ─────────────────────────── */
+const scrollBar = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  scrollBar.style.width = pct + '%';
+}, { passive: true });
+
+/* ── 2. Neural network canvas animation ─────────────── */
+(function() {
+  const canvas = document.getElementById('neuralCanvas');
+  if (!canvas) return;
+  const parent = canvas.parentElement;
+  const ctx = canvas.getContext('2d');
+  const NUM = 38;
+  let dots = [];
+
+  function resize() {
+    canvas.width  = parent.offsetWidth;
+    canvas.height = parent.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+
+  for (let i = 0; i < NUM; i++) {
+    dots.push({
+      x:  Math.random() * canvas.width,
+      y:  Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r:  Math.random() * 2 + 1.2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const LINK = 90;
+
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(147,197,253,${(1 - d / LINK) * 0.7})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    dots.forEach(d => {
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(191,219,254,0.85)';
+      ctx.fill();
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width)  d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── 3. Stats counter animation ─────────────────────── */
+(function() {
+  const counters = document.querySelectorAll('.hstat-num');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el  = entry.target;
+      const raw = el.textContent;
+      const num = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+      const sfx = raw.replace(/[0-9,]/g, '');
+      let start = null;
+      const dur = 1400;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(eased * num).toLocaleString() + sfx;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(c => obs.observe(c));
+})();
+
+/* ── 4. Section fade-in on scroll ───────────────────── */
+(function() {
+  document.querySelectorAll('section').forEach(s => s.classList.add('fade-section'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-section').forEach(s => obs.observe(s));
+})();
+</script>
+
+</body>
+</html>
